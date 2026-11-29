@@ -90,7 +90,7 @@ cd scripts
    ```
 
 3. **Clean, explore, and build features:** run `notebooks/01_data_cleaning.ipynb` (produces `data/cleaned_products.csv`), then `notebooks/02_eda.ipynb`, then `notebooks/03_feature_engineering.ipynb` (produces `data/features.csv`).
-
+4. **Train and explain:** run notebooks/04_modeling.ipynb (saves models/lgbm_best.joblib), then notebooks/05_explainability.ipynb
 ## Prompt Strategy Evolution
 
 The first implementation used **zero-shot prompting**, which produced unstructured output. Moving to **one-shot prompting** improved the structure, but caused inconsistencies because storage capacities appeared in many formats (`1TB`, `1000GB`, `1024GB`). To standardize them into precise integers (in GB), the system moved to a **few-shot prompting** strategy with multiple examples mapping different storage notations to a single canonical value.
