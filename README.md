@@ -100,7 +100,7 @@ The first implementation used **zero-shot prompting**, which produced unstructur
 - Phases 1 to 3 (data, EDA, features, price model, explainability) are done except for the open items below.
 - **Open:** prices have not been re-verified against the live site and may differ from current site prices.
 - Next: Phase 4 (deal detection)
-- The cleaned dataset contains **1,681 listings** of gaming laptops with a dedicated NVIDIA RTX GPU. Listings without a dedicated GPU were removed, so results do not apply to office or ultrabook models.
+- The cleaned dataset contains **1,681 listings** of gaming laptops with a dedicated NVIDIA RTX GPU. Listings without a dedicated GPU were removed, so results do not apply to office or Ultrabook models.
 
 ## Roadmap / Next Steps
 
@@ -156,27 +156,27 @@ The roadmap is ordered so that each stage builds on the previous one and produce
 
 Key findings from the EDA (1,681 listings, single collection date, prices in TL, prices not yet re-verified against the live site):
 
-| Finding | Evidence |
-|---|---|
-| Price is right-skewed; `log(price)` is the modeling target | Skewness 1.52 raw, 0.29 after log |
-| GPU tier sets the price level | Median price from 68,397 TL (RTX 3050) to 414,744 TL (RTX 5090); RTX 5050 and 5060 are nearly equal (118,200 vs 122,606 TL) |
-| RAM and storage matter beyond the GPU | Within one GPU tier, Spearman with price is 0.60 to 0.70 for RAM and 0.38 to 0.48 for storage |
-| Refresh rate and screen size mostly mirror GPU tier | Inconsistent correlation sign inside a tier |
-| RTX 5070 12 GB variants cost far more than 8 GB | +47% median, Cliff's delta 0.56 (large), p < 0.001 |
-| Windows listings cost more than Free/DOS (same GPU) | +18% to +32% median, Cliff's delta 0.24 to 0.30 (small) |
-| Brand matters within a GPU tier | Kruskal-Wallis p < 0.001; e.g. RTX 5070 median 243,244 TL (MSI) vs 156,212 TL (ASUS) |
+| Finding                                                    | Evidence                                                                                                                    |
+|------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------|
+| Price is right-skewed; `log(price)` is the modeling target | Skewness 1.52 raw, 0.29 after log                                                                                           |
+| GPU tier sets the price level                              | Median price from 68,397 TL (RTX 3050) to 414,744 TL (RTX 5090); RTX 5050 and 5060 are nearly equal (118,200 vs 122,606 TL) |
+| RAM and storage matter beyond the GPU                      | Within one GPU tier, Spearman with price is 0.60 to 0.70 for RAM and 0.38 to 0.48 for storage                               |
+| Refresh rate and screen size mostly mirror GPU tier        | Inconsistent correlation sign inside a tier                                                                                 |
+| RTX 5070 12 GB variants cost far more than 8 GB            | +47% median, Cliff's delta 0.56 (large), p < 0.001                                                                          |
+| Windows listings cost more than Free/DOS (same GPU)        | +18% to +32% median, Cliff's delta 0.24 to 0.30 (small)                                                                     |
+| Brand matters within a GPU tier                            | Kruskal-Wallis p < 0.001; e.g. RTX 5070 median 243,244 TL (MSI) vs 156,212 TL (ASUS)                                        |
 
 These are associations in observational data. Brand, OS, and VRAM comparisons do not control for RAM, storage, or CPU, so they are not causal effects. Full limitations are in `notebooks/02_eda.ipynb`.
 
 ### Model results (held-out test set, 334 listings)
 
-| Model | MAE (TL) | MAPE | R² (TL) |
-|---|---|---|---|
-| Dummy (median) | 64,160 | 38.1% | -0.10 |
-| Ridge | 20,955 | 11.2% | 0.786 |
-| Decision Tree | 12,143 | 7.8% | 0.957 |
-| Random Forest | 9,510 | 6.0% | 0.966 |
-| **LightGBM** | **6,538** | **4.4%** | **0.985** |
+| Model          | MAE (TL)  | MAPE     | R² (TL)   |
+|----------------|-----------|----------|-----------|
+| Dummy (median) | 64,160    | 38.1%    | -0.10     |
+| Ridge          | 20,955    | 11.2%    | 0.786     |
+| Decision Tree  | 12,143    | 7.8%     | 0.957     |
+| Random Forest  | 9,510     | 6.0%     | 0.966     |
+| **LightGBM**   | **6,538** | **4.4%** | **0.985** |
 
 - On listings with no identical-spec twin in the training set, LightGBM MAPE is 4.5%, so memorization inflates the score only slightly.
 - Ablation (CV error increase when removed): RAM +203%, storage +111%, GPU +42%, CPU +27%, brand +14%, display +13%, OS +9%.
