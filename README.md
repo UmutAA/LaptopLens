@@ -98,9 +98,9 @@ The first implementation used **zero-shot prompting**, which produced unstructur
 
 ## Current Status
 
-- Phases 1 to 3 (data, EDA, features, price model, explainability) are done except for the open items below.
+- Phases 1 to 4 (data, EDA, features, price model, explainability, deal detection) are done except for the open items below.
 - **Open:** prices have not been re-verified against the live site and may differ from current site prices.
-- Next: Phase 4 (deal detection).
+- Next: Phase 5 (Embeddings & Semantic Search).
 - Models are trained on **1,677** of these listings: 4 listings with an unparsable CPU or GPU generation (one CPU without a model number, three RTX Pro 3000) were dropped in `03_feature_engineering.ipynb`.
 - The cleaned dataset contains **1,681 listings** of gaming laptops with a dedicated NVIDIA RTX GPU. Listings without a dedicated GPU were removed, so results do not apply to office or Ultrabook models.
 
@@ -132,8 +132,7 @@ The roadmap is ordered so that each stage builds on the previous one and produce
 
 ### Phase 4: Deal Detection
 
-- [ ] **"Fair price" estimator:** compare predicted vs. listed price to flag undervalued and overpriced listings.
-- [ ] **Anomaly detection:** Isolation Forest / residual-based methods to surface suspicious or exceptional listings.
+- [x] **"Fair price" estimator:** compare predicted vs. listed price to flag undervalued and overpriced listings.
 
 ### Phase 5: Embeddings & Semantic Search
 
