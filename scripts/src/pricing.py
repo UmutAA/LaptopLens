@@ -110,7 +110,7 @@ def evaluate_price(actual_price: float, *specs, model, error_margin:List[float] 
 
     features_df = validated_specs.to_model_features()
     pred_log_price = float(model.predict(features_df)[0])
-    predicted_price = float(np.expm1(pred_log_price))
+    predicted_price = float(np.exp(pred_log_price))
 
     lower_bound = predicted_price * error_margin[0]
     upper_bound = predicted_price * error_margin[1]
