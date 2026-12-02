@@ -75,7 +75,7 @@ class PricingSpecs(BaseModel):
 
 MODEL = joblib.load("../../models/lgbm_best.joblib")
 
-def evaluate_price(actual_price: float, *specs, model, error_margin:List[float]) -> dict:
+def evaluate_price(actual_price: float, *specs, model, error_margin:List[float] | None = None) -> dict:
     if actual_price is None or isinstance(actual_price, bool) or np.isnan(actual_price) or actual_price <= 0:
         raise ValueError("Listing price (`actual_price`) must be greater than 0.")
 
