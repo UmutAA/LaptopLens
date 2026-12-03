@@ -52,6 +52,7 @@ LaptopLens/
 │   └── feature_extractor.py     # Sends product names to Gemini to extract structured features
 ├── .env.example
 ├── .gitignore
+├── LaptopLens.pdf               # Repport
 ├── README.md
 └── requirements.txt
 ```
