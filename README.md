@@ -45,6 +45,9 @@ LaptopLens/
 │   └── 05_explainability.ipynb  # Ablation study and SHAP
 ├── models/                      # Saved model (not in version control)
 ├── scripts/
+│   ├── src/ 
+│   │    ├── pricing.py
+│   │    └──  spec_parser.py
 │   ├── scraper.py               # Category/product page scraping and price parsing
 │   └── feature_extractor.py     # Sends product names to Gemini to extract structured features
 ├── .env.example
